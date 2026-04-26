@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Hilfe24 — استشارات قانونية وحلول أعمال</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  document.documentElement.classList.add("motion-ready");
+  emailjs.init("BAsM52E9k-cy_T0OT");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --ink-soft:#141414;
+    --ink-2:#1C1C1C;
+    --cream:#F7F5F2;
+    --mute:#6B6660;
+    --mute-2:#9A938B;
+    --accent:#E3493B;
+    --accent-glow:rgba(227,73,59,.28);
+    --font-arabic:'Noto Kufi Arabic','Noto Sans Arabic','Geeza Pro',Tahoma,Arial,sans-serif;
+    --font-latin:'Manrope','Noto Kufi Arabic','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    color-scheme:light;
+  }
+  html{
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  html,body{background:var(--cream);color:var(--ink);font-family:var(--font-arabic);}
+  html[lang="de"] body{font-family:var(--font-latin);}
+  body{-webkit-font-smoothing:antialiased;letter-spacing:0;text-rendering:optimizeLegibility;}
+  html[lang="ar"],
+  html[lang="ar"] body,
+  [dir="rtl"]{
+    font-family:var(--font-arabic);
+    font-kerning:normal;
+    font-feature-settings:"kern" 1;
+  }
+  .font-latin{font-family:var(--font-latin);}
+  @media (max-width: 768px){
+    html[lang="ar"],
+    html[lang="ar"] body,
+    [dir="rtl"],
+    [dir="rtl"] *,
+    [dir="rtl"] input,
+    [dir="rtl"] textarea,
+    [dir="rtl"] button,
+    [dir="rtl"] select{
+      letter-spacing:0 !important;
+      word-spacing:normal !important;
+      font-kerning:normal;
+      text-rendering:optimizeLegibility;
+      -webkit-font-smoothing:antialiased;
+      -webkit-text-fill-color:currentColor;
+    }
+    [dir="rtl"] .num{letter-spacing:-.02em !important;}
+  }
+  .num{font-family:'Manrope',sans-serif;font-feature-settings:"tnum" 1;letter-spacing:-.02em;}
+
+  .gr-text{flex-basis:61.8%;}
+  .gr-media{flex-basis:38.2%;}
+  @media (max-width: 1023px){ .gr-text,.gr-media{flex-basis:100%;} }
+
+  /* ─── HERO ─────────────────────────────────── */
+  .hero{
+    position:relative;
+    background:#0A0A0A;
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero-bg-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 35%;
+    opacity:.42;
+    filter:grayscale(.15) contrast(1.05);
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero-overlay{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(270deg, rgba(10,10,10,.25) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.85) 100%),
+      radial-gradient(900px 500px at 85% 10%, rgba(227,73,59,.22), transparent 60%);
+  }
+  .hero > .container, .hero > .hero-glow{ position:relative; z-index:2; }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 40%, transparent 80%);
+    pointer-events:none;
+    opacity:.55;
+  }
+  .hero-glow{
+    position:absolute; inset:auto -20% -40% -20%; height:60%;
+    background:radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 65%);
+    filter:blur(10px); pointer-events:none;
+  }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.035);
+    border-radius:999px;
+    font-size:12px;font-weight:600;color:#E8E4DE;
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow .dot{
+    width:8px;height:8px;border-radius:999px;background:var(--accent);
+    box-shadow:0 0 0 4px rgba(227,73,59,.18), 0 0 12px var(--accent);
+  }
+
+  .display{
+    font-weight:900; line-height:1.1;
+    font-size: clamp(32px, 4.5vw, 56px);
+    letter-spacing:-.015em;
+  }
+  .display .accent{color:var(--accent); line-height:1.6; display:inline-block;}
+
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:16px 26px;border-radius:14px;
+    background:linear-gradient(180deg, #EC5043, #D0392C);
+    color:#fff;font-weight:800;font-size:15px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 12px 28px -10px var(--accent-glow), 0 0 0 1px rgba(255,255,255,.04);
+    transition: transform .2s ease, box-shadow .3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-1px);box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 18px 36px -10px var(--accent-glow);}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 20px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.14); color:#F7F5F2;font-weight:600;font-size:14px;
+    background:rgba(255,255,255,.02);
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:rgba(255,255,255,.3);}
+
+  .mini-stat{border-inline-start:1px solid rgba(255,255,255,.1); padding-inline-start:16px;}
+  .mini-stat:first-child{border:none; padding-inline-start:0;}
+
+  .media-frame{
+    position:relative;
+    border-radius:24px; padding:6px;
+    background:linear-gradient(140deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 40%, rgba(227,73,59,.18));
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .media-frame > div{border-radius:20px;overflow:hidden;background:#0b0b0b;}
+  .media-placeholder{
+    aspect-ratio: 4 / 5;
+    position:relative; overflow:hidden;
+  }
+  .media-placeholder img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter: contrast(1.05) saturate(0.92) brightness(.88);
+  }
+  .media-placeholder::after{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,.75) 100%),
+      linear-gradient(220deg, rgba(227,73,59,.18), transparent 55%);
+    pointer-events:none;
+  }
+  .media-tag{
+    position:absolute; top:18px; inset-inline-start:18px;
+    font-family:'Manrope',sans-serif; font-size:10px; letter-spacing:.24em;
+    color:rgba(255,255,255,.4); text-transform:uppercase;
+  }
+  .trust-chip{
+    position:absolute; bottom:18px; inset-inline-end:18px;
+    display:flex;align-items:center;gap:12px;
+    padding:10px 14px;
+    background:rgba(10,10,10,.7); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+  }
+  .metric-card{
+    position:absolute; inset-inline-end:-20px; top:28px; z-index:3;
+    background:#0A0A0A; border:1px solid #1F1F1F; border-radius:16px;
+    padding:16px 18px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); min-width:180px;
+    max-width:220px;
+  }
+
+  .motion-ready [data-reveal]{
+    --reveal-delay:0ms;
+    --reveal-distance:22px;
+    opacity:0;
+    filter:blur(3px);
+    transform:translate3d(0, var(--reveal-distance), 0);
+    transition:
+      opacity .72s cubic-bezier(.22,1,.36,1),
+      transform .72s cubic-bezier(.22,1,.36,1),
+      filter .72s cubic-bezier(.22,1,.36,1);
+    transition-delay:var(--reveal-delay);
+    will-change:transform, opacity, filter;
+  }
+  .motion-ready [data-reveal].is-visible{
+    opacity:1;
+    filter:blur(0);
+    transform:translate3d(0,0,0);
+    will-change:auto;
+  }
+  .motion-ready .hero-bg-img{
+    transform:scale(1.04);
+    transition:transform 1.8s cubic-bezier(.22,1,.36,1), opacity 1.8s ease;
+  }
+  .motion-ready .hero-glow{
+    opacity:.78;
+    transform:translateY(18px) scale(.97);
+    transition:transform 1.35s cubic-bezier(.22,1,.36,1), opacity 1.35s ease;
+  }
+  .motion-ready .hero.is-ready .hero-bg-img{transform:scale(1);}
+  .motion-ready .hero.is-ready .hero-glow{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .btn-primary,
+    .btn-ghost,
+    .data-card,
+    .readiness-wrap,
+    .readiness-panel,
+    .readiness-result,
+    .media-frame,
+    .metric-card,
+    .trust-chip,
+    .contact-wrap,
+    .contact-item,
+    .chat-fab{
+      transition:
+        transform .38s cubic-bezier(.22,1,.36,1),
+        box-shadow .38s cubic-bezier(.22,1,.36,1),
+        border-color .32s ease,
+        background .32s ease;
+    }
+    .btn-primary:hover,
+    .btn-ghost:hover{transform:translateY(-1px);}
+    .data-card:hover{transform:translateY(-2px);box-shadow:0 28px 58px -38px rgba(0,0,0,.2);}
+    .readiness-wrap:hover{transform:translateY(-2px);box-shadow:0 34px 74px -46px rgba(0,0,0,.2);}
+    .readiness-panel:hover,
+    .readiness-result:hover{transform:translateY(-2px);}
+    .media-placeholder img{
+      transition:transform 1.1s cubic-bezier(.22,1,.36,1), filter .55s ease;
+    }
+    .media-frame:hover{
+      transform:translateY(-3px);
+      box-shadow:0 38px 96px -34px rgba(0,0,0,.82), 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .media-frame:hover .media-placeholder img{transform:scale(1.025);}
+    .media-frame:hover .trust-chip{
+      transform:translateY(-2px);
+      background:rgba(10,10,10,.76);
+      border-color:rgba(255,255,255,.12);
+    }
+    .media-frame:hover .metric-card{
+      transform:translateY(-3px);
+      box-shadow:0 30px 56px -24px rgba(0,0,0,.82);
+    }
+    .contact-wrap:hover{box-shadow:0 26px 56px -40px rgba(0,0,0,.48);}
+    .contact-item:hover{
+      transform:translateY(-1px);
+      background:rgba(255,255,255,.015);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .motion-ready [data-reveal]{
+      opacity:1 !important;
+      filter:none !important;
+      transform:none !important;
+      transition:none !important;
+    }
+    .hero-bg-img,
+    .hero-glow,
+    .btn-primary,
+    .btn-ghost,
+    .data-card,
+    .readiness-wrap,
+    .readiness-panel,
+    .readiness-result,
+    .media-frame,
+    .metric-card,
+    .trust-chip,
+    .contact-wrap,
+    .contact-item,
+    .chat-fab,
+    .media-placeholder img{
+      animation:none !important;
+      transition:none !important;
+      transform:none !important;
+    }
+  }
+
+  section{padding-block: clamp(60px, 9vw, 144px);}
+  .container{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px, 5vw, 24px);}
+  .h-section{font-size: clamp(28px, 4vw, 52px);font-weight:800;letter-spacing:-.015em;line-height:1.2;}
+  .eyebrow-dark{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Manrope',sans-serif; text-transform:uppercase; letter-spacing:.22em;
+    font-size:16px; font-weight:700; color:var(--accent);
+  }
+  .eyebrow-dark::before{content:"";width:24px;height:1px;background:var(--accent);}
+
+  .svc-card{
+    background:#fff; border:1px solid #EEE7DC; border-radius:20px;
+    padding:34px; transition: transform .3s, border-color .3s, box-shadow .3s;
+    position:relative; overflow:hidden;
+  }
+  .svc-card:hover{transform:translateY(-4px);border-color:#DDD2BF;box-shadow: 0 30px 60px -30px rgba(0,0,0,.18);}
+  .svc-num{font-family:'Manrope',sans-serif; font-weight:800; font-size:13px; color:var(--accent); letter-spacing:.18em;}
+  .svc-card h3{font-size:20px;font-weight:800;margin-top:21px;margin-bottom:13px;letter-spacing:-.005em;}
+  .svc-card p{color:var(--mute);font-size:14.5px;line-height:1.8;font-weight:400;}
+  .svc-icon{
+    width:55px;height:55px;border-radius:14px;
+    background:linear-gradient(160deg, #FEECE9, #FBD9D4);
+    display:flex;align-items:center;justify-content:center; color:var(--accent);
+    border:1px solid #F7C9C2;
+  }
+  .readiness-wrap{
+    background:linear-gradient(180deg, #fff 0%, #FBF8F3 100%);
+    border:1px solid #EEE7DC;
+    border-radius:28px;
+    padding:clamp(24px, 4vw, 34px);
+    box-shadow:0 28px 60px -42px rgba(0,0,0,.18);
+  }
+  .readiness-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.08fr) minmax(280px, .92fr);
+    gap:21px;
+  }
+  .readiness-panel,
+  .readiness-result{
+    border-radius:24px;
+    padding:clamp(20px, 3vw, 28px);
+    min-width:0;
+  }
+  .readiness-panel{
+    background:#fff;
+    border:1px solid #EEE7DC;
+  }
+  .readiness-result{
+    background:linear-gradient(180deg, #0F0F10 0%, #161313 100%);
+    border:1px solid #232323;
+    color:#F7F5F2;
+    box-shadow:0 24px 50px -32px rgba(0,0,0,.55);
+  }
+  .readiness-result[data-state="low"]{border-color:rgba(242,187,91,.28);}
+  .readiness-result[data-state="medium"]{border-color:rgba(227,73,59,.32);}
+  .readiness-result[data-state="ready"]{border-color:rgba(60,179,113,.34);}
+  .readiness-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Manrope',sans-serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:rgba(247,245,242,.62);
+  }
+  .readiness-kicker::before{
+    content:"";
+    width:24px;
+    height:1px;
+    background:rgba(255,255,255,.2);
+  }
+  .readiness-score{
+    font-family:'Manrope',sans-serif;
+    font-size:clamp(34px, 6vw, 54px);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-.04em;
+    color:#fff;
+    margin-top:18px;
+    margin-bottom:14px;
+  }
+  .readiness-score small{
+    font-size:.32em;
+    letter-spacing:.08em;
+    color:var(--mute-2);
+    margin-inline-start:8px;
+  }
+  .readiness-option-list{
+    display:grid;
+    gap:12px;
+    margin-top:22px;
+  }
+  .readiness-option{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:18px 18px 18px 20px;
+    border-radius:18px;
+    border:1px solid #EEE7DC;
+    background:#FAF8F4;
+    transition:border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+    cursor:pointer;
+  }
+  .readiness-option:hover{
+    border-color:#E2D6C4;
+    transform:translateY(-1px);
+  }
+  .readiness-option.is-checked{
+    background:#FFF4F1;
+    border-color:#F1B9B2;
+    box-shadow:0 14px 28px -24px rgba(227,73,59,.42);
+  }
+  .readiness-option input{
+    width:22px;
+    height:22px;
+    margin:0;
+    flex-shrink:0;
+    accent-color:var(--accent);
+  }
+  .readiness-option-text{
+    font-size:16px;
+    font-weight:700;
+    color:#344054;
+    text-align:start;
+  }
+  .readiness-action{
+    margin-top:18px;
+    width:100%;
+    justify-content:center;
+  }
+  .readiness-note{
+    margin-top:16px;
+    font-size:13px;
+    line-height:1.8;
+    color:rgba(247,245,242,.74);
+  }
+  @media (max-width: 1023px){
+    .readiness-grid{
+      grid-template-columns:1fr;
+    }
+  }
+  @media (max-width: 640px){
+    .readiness-wrap{
+      border-radius:22px;
+      padding:18px;
+    }
+    .readiness-panel,
+    .readiness-result{
+      border-radius:20px;
+      padding:18px;
+    }
+    .readiness-option-text{
+      font-size:15px;
+    }
+  }
+
+  .data-card{
+    background:#0A0A0A; color:#F7F5F2;
+    border:1px solid #1C1C1C; border-radius:24px;
+    padding:clamp(24px, 4vw, 34px);
+  }
+  .data-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px dashed #242424;}
+  .data-row:last-child{border:none;}
+  .bar{height:6px;border-radius:999px;background:#1a1a1a;overflow:hidden;}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg, var(--accent), #F26B5E);border-radius:999px;}
+
+  /* ─── Contact ─────────────────── */
+  .contact-wrap{background:var(--ink);color:#F7F5F2;border-radius:24px;overflow:hidden;}
+  .input{
+    width:100%; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+    padding:16px 18px; border-radius:12px; color:#fff; font-family:inherit; font-size:14px; font-weight:500;
+    transition: border-color .2s, background .2s;
+  }
+  .input::placeholder{color:rgba(255,255,255,.3);}
+  .input:focus{outline:none;border-color:var(--accent);background:rgba(227,73,59,.06);}
+  #consultation-type-input option{
+    color:#0A0A0A;
+    background:#FFFFFF;
+  }
+  html[dir="rtl"] #form-phone-input{
+    direction:ltr;
+    text-align:right;
+    unicode-bidi:plaintext;
+  }
+  html[dir="rtl"] #form-phone-input::placeholder{text-align:right;}
+
+  .contact-item{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 0; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .contact-item:last-child{border:none;}
+  .contact-ico{
+    width:48px;height:48px;border-radius:12px;flex-shrink:0;
+    background:rgba(227,73,59,.1); color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(227,73,59,.25);
+  }
+  .contact-meta{flex:1;min-width:0;}
+  .contact-label{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.15em;text-transform:uppercase;font-family:'Manrope',sans-serif;font-weight:600;}
+  .contact-value{font-size:16px;font-weight:700;color:#fff;}
+
+  .submit-pill{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:14px 18px 14px 20px;
+    background:linear-gradient(180deg,#EC5043,#D0392C);
+    color:#fff;border-radius:999px;font-weight:800;font-size:14.5px;
+    box-shadow: 0 14px 30px -12px var(--accent-glow);
+    transition: transform .2s;
+  }
+  .submit-pill:hover{transform:translateY(-1px);}
+  .submit-pill .arrow{
+    width:38px;height:38px;border-radius:999px;
+    background:rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:center;
+    transition: transform .25s ease;
+  }
+  .submit-pill:hover .arrow{transform:translateX(-4px);}
+
+  /* Footer */
+  footer{background:var(--ink);color:#E8E4DE;}
+  footer a{transition:color .2s;}
+  footer a:hover{color:var(--accent);}
+
+  /* Modals */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(5,5,5,.72); backdrop-filter: blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .modal-overlay.active{opacity:1;pointer-events:all;}
+  .modal-content{
+    background:#FDFCFA; color:var(--ink);
+    width:100%;max-width:860px;max-height:90vh;
+    border-radius:20px; display:flex;flex-direction:column;
+    transform: translateY(16px) scale(.97);opacity:.9;
+    transition: all .3s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 60px 120px -30px rgba(0,0,0,.5);
+    overflow:hidden;
+  }
+  .modal-overlay.active .modal-content{transform:none;opacity:1;}
+  .modal-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:21px 34px;border-bottom:1px solid #EEE7DC;
+    background:#fff;
+  }
+  .modal-body{padding:34px;overflow-y:auto;line-height:1.9;font-size:14px;color:#2B2825;}
+  .modal-body h2{font-size:15px;font-weight:800;color:var(--ink);margin-top:21px;margin-bottom:8px;}
+  .modal-body h1{font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.01em;}
+  .modal-body p{margin-bottom:13px;}
+  .modal-body strong{color:var(--ink);font-weight:700;}
+
+  .icon-btn{
+    width:40px;height:40px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:#F2EDE4;color:#2B2825;border:1px solid #E6DFD0;
+    transition: all .2s;
+  }
+  .icon-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  /* Print */
+  @media print{
+    body *{visibility:hidden;}
+    .modal-overlay.active, .modal-overlay.active *{visibility:visible;}
+    .modal-overlay.active{position:absolute;inset:0;background:#fff;padding:0;}
+    .modal-content{box-shadow:none;max-height:none;border-radius:0;}
+    .no-print{display:none !important;}
+    .modal-body{overflow:visible;padding:40px;}
+  }
+
+  /* Language */
+  .lang-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;transition:all .2s;}
+  .lang-btn.active{background:var(--ink);color:#fff;}
+  .lang-btn:not(.active){color:#6B6660;}
+
+  .footer-contact-link{
+    direction:ltr;
+    unicode-bidi:isolate;
+    display:block;
+    width:100%;
+    text-align:end;
+  }
+  html[lang="de"] .footer-contact-link{
+    text-align:start;
+  }
+
+  /* Nav */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,242,.82); backdrop-filter: blur(14px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+
+  /* Chat bubble */
+  .chat-fab{
+    position:fixed; bottom:24px; right:24px; left:auto; z-index:80;
+    width:56px;height:56px;border-radius:999px;
+    background:var(--accent); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 20px 40px -15px var(--accent-glow), 0 0 0 1px rgba(0,0,0,.05);
+    transition:transform .2s;
+  }
+  .chat-fab:hover{transform:scale(1.06);}
+  .chat-window{
+    bottom:96px;
+    right:16px;
+    left:auto;
+    width:340px;
+    max-width:calc(100vw - 32px);
+    height:480px;
+    max-height:calc(100vh - 120px);
+  }
+  .chat-input-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#FAF8F4;
+    border:1px solid rgba(0,0,0,.05);
+    border-radius:999px;
+    padding:6px;
+  }
+  html[dir="rtl"] .chat-input-row{flex-direction:row-reverse;}
+  .chat-input-field,
+  #ai-input{
+    flex:1 1 auto;
+    min-width:0;
+    padding-inline:12px;
+    background:transparent;
+    outline:none;
+    font-size:12px;
+    text-align:start;
+  }
+  .chat-send-btn,
+  #ai-send-btn{
+    width:36px;
+    height:36px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:var(--accent);
+    color:#fff;
+  }
+  .chat-send-btn:disabled,
+  #ai-send-btn:disabled{opacity:.6;cursor:not-allowed;}
+  @media (min-width: 768px) {
+    .chat-window{
+      right:24px;
+      width:360px;
+    }
+    .chat-input-field,
+    #ai-input{font-size:14px;}
+    .chat-send-btn,
+    #ai-send-btn{
+      width:40px;
+      height:40px;
+    }
+  }
+
+  .ltr{direction:ltr;unicode-bidi:isolate;}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);}
+  
+  /* Mobile Chart Fix */
+  @media (max-width: 640px) {
+    .donut-wrap { flex-direction: column; align-items: center; gap: 1rem; }
+    .donut-legend { grid-template-columns: 1fr 1fr; }
+    .chat-fab{
+      bottom:18px;
+      right:18px;
+      width:60px;
+      height:60px;
+    }
+    .chat-window{
+      bottom:88px;
+      right:10px;
+      width:calc(100vw - 20px);
+      max-width:none;
+      height:min(480px, calc(100vh - 108px));
+      max-height:calc(100vh - 108px);
+    }
+    .chat-input-row{
+      gap:6px;
+      padding:5px;
+    }
+    .chat-input-field,
+    #ai-input{
+      font-size:14px;
+      padding-inline:10px;
+    }
+    .chat-send-btn,
+    #ai-send-btn{
+      width:42px;
+      height:42px;
+    }
+  }
+  @media (max-width: 1180px) {
+    .metric-card{
+      inset-inline-end:-12px;
+      top:20px;
+      min-width:168px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav no-print">
+  <div class="container flex items-center justify-between" style="height:76px;">
+    
+    <!-- Logo 1 (Header) -->
+    <!-- تم إضافة max-width و object-contain لضمان تناسق اللوجو على كل الشاشات -->
+    <a href="#home" class="flex items-center shrink-0">
+      <img src="site Hlfie24/SVG/1.svg" alt="Hilfe24" class="h-8 sm:h-10 md:h-12 w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[250px] object-contain">
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-sm font-semibold" style="color:var(--ink);">
+      <a href="#services" class="hover:text-[color:var(--accent)] transition" id="nav-services">خدماتنا</a>
+      <a href="#data" class="hover:text-[color:var(--accent)] transition" id="nav-data">بياناتنا</a>
+      <a href="#contact" class="hover:text-[color:var(--accent)] transition" id="nav-contact">تواصل</a>
+    </div>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-1 bg-white/60 rounded-lg p-1 border border-black/5">
+        <button class="lang-btn active" onclick="setLang('ar')" id="btn-ar">ع</button>
+        <button class="lang-btn" onclick="setLang('de')" id="btn-de">DE</button>
+      </div>
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-[color:var(--ink)] text-white px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-[color:var(--accent)] transition" id="nav-cta">
+        احجز استشارة
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <img class="hero-bg-img" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1950&q=80" alt="" aria-hidden="true">
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="container relative">
+    <div class="flex flex-wrap gap-8 md:gap-[55px] items-center">
+
+      <!-- Text: 61.8% -->
+      <div class="gr-text min-w-0">
+        <div class="eyebrow mb-6 md:mb-[34px]" data-reveal data-reveal-delay="80">
+          <span id="hero-eyebrow">المساعد الذكي متاح الآن</span>
+          <span class="dot"></span>
+        </div>
+
+        <h1 class="display mb-6 md:mb-[34px]" data-reveal data-reveal-delay="150">
+          <span id="hero-title-line-1">الاستشارات الموثوقة</span><br>
+          <span class="accent" id="hero-title-line-2">لدعم إقامتك ومستقبلك.</span>
+        </h1>
+
+        <p class="text-base md:text-[17px] leading-[1.85] font-light max-w-[52ch] mb-8 md:mb-[34px]" style="color:#CFC9C1;" id="hero-body" data-reveal data-reveal-delay="220">
+          في Hilfe24، نجمع بين الخبرة القانونية العميقة والتكنولوجيا الحديثة لتقديم حلول سريعة ومضمونة حول الإقامات، الجنسية الألمانية، والاعتراف بالشهادات.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 md:gap-[21px] mb-10 md:mb-[55px]" data-reveal data-reveal-delay="300">
+          <button class="btn-primary w-full sm:w-auto justify-center" onclick="toggleAIChat()">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+            <span id="hero-primary">استشارة فورية بالذكاء الاصطناعي</span>
+          </button>
+          <a href="#services" class="btn-ghost w-full sm:w-auto justify-center" id="hero-secondary">تعرّف على خدماتنا</a>
+        </div>
+
+        <!-- Mini proof row -->
+        <div class="flex flex-wrap items-start gap-x-6 md:gap-x-[34px] gap-y-5" data-reveal data-reveal-delay="380">
+          <div class="mini-stat">
+            <div class="num font-black text-2xl md:text-3xl text-white">98<span style="color:var(--accent)">%</span></div>
+            <div class="text-[11px] md:text-[12px] font-medium mt-1" style="color:var(--mute-2);" id="stat-acceptance">نسبة قبول الملفات</div>
+          </div>
+          <div class="mini-stat">
+            <div class="num font-black text-2xl md:text-3xl text-white">500<span style="color:var(--accent)">+</span></div>
+            <div class="text-[11px] md:text-[12px] font-medium mt-1" style="color:var(--mute-2);" id="stat-cases">ملف ناجح في ألمانيا</div>
+          </div>
+          <div class="mini-stat">
+            <div class="num font-black text-2xl md:text-3xl text-white">12<span style="color:var(--accent)">+</span></div>
+            <div class="text-[11px] md:text-[12px] font-medium mt-1" style="color:var(--mute-2);" id="stat-experience">خبرة قانونية</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media: 38.2% -->
+      <div class="gr-media min-w-0 w-full max-w-[340px] sm:max-w-md lg:max-w-none mx-auto lg:mx-0" data-reveal data-reveal-delay="240">
+        <div class="media-frame relative">
+          <div>
+            <div class="media-placeholder">
+              <img src="site Hlfie24/images/signing-consultation.jpeg" alt="Signing consultation document">
+              <span class="media-tag" style="z-index:2;" id="media-tag">— Client Advisory · Düsseldorf</span>
+
+              <div class="trust-chip" style="z-index:2;">
+                <div class="w-8 h-8 md:w-9 md:h-9 rounded-lg flex items-center justify-center" style="background:var(--accent);">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <div>
+                  <div class="num font-black text-white text-base md:text-[17px] leading-none">+500</div>
+                  <div class="text-[9px] md:text-[10px] mt-1" style="color:rgba(255,255,255,.55);" id="trust-chip-label">ملف ناجح في ألمانيا</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating metric -->
+          <div class="metric-card hidden lg:block">
+            <div class="text-[10px] font-latin tracking-[.22em] mb-1" style="color:var(--mute-2);" id="response-time-label">RESPONSE TIME</div>
+            <div class="num font-black text-white text-3xl leading-none">&lt; 24h</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+              <span class="text-[11px] font-medium" style="color:#CFC9C1;" id="response-time-status">متصلون الآن</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DATA SECTION ═══ -->
+<section id="data" style="background:var(--cream);">
+  <div class="container">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-10 md:mb-[55px]" data-reveal>
+      <div>
+        <div class="eyebrow-dark mb-3 md:mb-4" id="data-eyebrow">بالأرقام</div>
+        <h2 class="h-section max-w-[22ch]" id="data-title">نتائج حقيقية، موثّقة، وقابلة للقياس.</h2>
+      </div>
+      <p class="text-[14px] md:text-[15px] leading-[1.9] max-w-[38ch]" style="color:var(--mute);" id="data-body">
+        نعتمد على منهجية متدرّجة تستند إلى الخبرة القانونية الطويلة وتُعزَّز بأدوات الذكاء الاصطناعي لمراجعة الملفات.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-[21px]">
+      <!-- 38.2% -->
+      <div class="col-span-1 lg:col-span-5 data-card" data-reveal data-reveal-delay="70">
+        <div class="flex items-start justify-between mb-8 md:mb-[34px]">
+          <div>
+            <div class="text-[10px] md:text-[11px] font-latin tracking-[.22em]" style="color:var(--mute-2);" id="acceptance-rate-label">ACCEPTANCE RATE</div>
+            <!-- تصغير حجم الرقم على الموبايل ليناسب الشاشة -->
+            <div class="num font-black text-6xl md:text-[64px] lg:text-[88px] leading-[0.9] mt-3">98<span style="color:var(--accent);">%</span></div>
+          </div>
+          <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(227,73,59,.14);color:var(--accent);border:1px solid rgba(227,73,59,.3);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+        </div>
+        <div class="text-[14px] md:text-[15px] leading-[1.9] font-medium mb-6" style="color:#ffffff;" id="acceptance-rate-body">
+          ثقة مطلقة في كل ملف يُشرف عليه خبراؤنا — منذ التحليل الأوّلي وحتى الموافقة النهائية.
+        </div>
+        <div class="bar"><i style="width:98%;"></i></div>
+      </div>
+
+      <!-- 61.8% -->
+      <div class="col-span-1 lg:col-span-7 data-card" style="background:#fff;color:var(--ink);border-color:#EEE7DC;" data-reveal data-reveal-delay="140">
+        <div class="flex items-center justify-between mb-6 md:mb-[34px] flex-wrap gap-4">
+          <div>
+            <div class="eyebrow-dark mb-2" id="distribution-eyebrow">توزيع الملفات</div>
+            <div class="font-black text-xl md:text-2xl tracking-tight" id="distribution-title">تصاريح الإقامة — 2025</div>
+          </div>
+          <button class="text-[12px] font-bold rounded-full px-3 py-1.5 border" style="color:var(--accent);border-color:rgba(227,73,59,.3);background:rgba(227,73,59,.06);" onclick="askAILang('ما هي أنواع تصاريح الإقامة في ألمانيا؟','Welche Arten von Aufenthaltstiteln gibt es in Deutschland?')" id="smart-explain-btn">
+            شرح ذكي ↗
+          </button>
+        </div>
+
+        <div class="space-y-3 md:space-y-[13px]">
+          <div>
+            <div class="data-row" style="border-color:#EEE7DC;">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm" style="background:var(--accent);"></span>
+                <span class="font-bold text-[14px] md:text-[15px]" id="distribution-work">إقامة عمل</span>
+              </div>
+              <span class="num font-black text-base md:text-[17px]">45%</span>
+            </div>
+            <div class="bar" style="background:#F4EFE7;"><i style="width:45%;"></i></div>
+          </div>
+          <div>
+            <div class="data-row" style="border-color:#EEE7DC;">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm" style="background:var(--ink);"></span>
+                <span class="font-bold text-[14px] md:text-[15px]" id="distribution-family">لم شمل العائلة</span>
+              </div>
+              <span class="num font-black text-base md:text-[17px]">20%</span>
+            </div>
+            <div class="bar" style="background:#F4EFE7;"><i style="width:20%;background:linear-gradient(90deg,#0A0A0A,#3a3a3a);"></i></div>
+          </div>
+          <div>
+            <div class="data-row" style="border-color:#EEE7DC;">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm" style="background:#B8372B;"></span>
+                <span class="font-bold text-[14px] md:text-[15px]" id="distribution-study">دراسة</span>
+              </div>
+              <span class="num font-black text-base md:text-[17px]">15%</span>
+            </div>
+            <div class="bar" style="background:#F4EFE7;"><i style="width:15%;background:linear-gradient(90deg,#B8372B,#E3493B);"></i></div>
+          </div>
+          <div>
+            <div class="data-row" style="border-color:#EEE7DC;">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm" style="background:#555;"></span>
+                <span class="font-bold text-[14px] md:text-[15px]" id="distribution-asylum">لجوء</span>
+              </div>
+              <span class="num font-black text-base md:text-[17px]">12%</span>
+            </div>
+            <div class="bar" style="background:#F4EFE7;"><i style="width:12%;background:linear-gradient(90deg,#555,#888);"></i></div>
+          </div>
+          <div>
+            <div class="data-row" style="border-color:#EEE7DC;">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm" style="background:#A3A3A3;"></span>
+                <span class="font-bold text-[14px] md:text-[15px]" id="distribution-other">أخرى</span>
+              </div>
+              <span class="num font-black text-base md:text-[17px]">8%</span>
+            </div>
+            <div class="bar" style="background:#F4EFE7;"><i style="width:8%;background:linear-gradient(90deg,#A3A3A3,#C4C4C4);"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" style="background:#fff;border-top:1px solid #EEE7DC;border-bottom:1px solid #EEE7DC;">
+  <div class="container">
+    <div class="mb-10 md:mb-[55px]">
+      <div class="eyebrow-dark mb-4" id="services-eyebrow">خدماتنا</div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6" data-reveal>
+        <!-- تم إزالة white-space:nowrap ليتناسب مع الموبايل -->
+        <h2 class="h-section max-w-[24ch]" id="services-title">استشارات قانونية مبنيّة على التكنولوجيا.</h2>
+        <p class="text-[14px] md:text-[15px] leading-[1.9] max-w-[36ch]" style="color:var(--mute);" id="services-body">
+          ثلاث خدمات جوهرية، مصمّمة على منهجية دقيقة ومدعومة بخبرة قانونية طويلة.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[21px]">
+      <article class="svc-card" data-reveal data-reveal-delay="60">
+        <div class="flex items-center justify-between">
+          <div class="svc-icon">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <span class="svc-num">01</span>
+        </div>
+        <h3 id="service-1-title">تحليل العقود بالـ AI</h3>
+        <p id="service-1-body">أدوات متقدّمة لفحص العقود وتحديد الثغرات القانونية في ثوانٍ معدودة، لضمان أمان أعمالك بأعلى المعايير.</p>
+      </article>
+
+      <article class="svc-card" data-reveal data-reveal-delay="120">
+        <div class="flex items-center justify-between">
+          <div class="svc-icon">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+          </div>
+          <span class="svc-num">02</span>
+        </div>
+        <h3 id="service-2-title">الاستشارات الرقمية</h3>
+        <p id="service-2-body">إجابات فورية لمسائلك القانونية من خلال مساعدنا الذكي المتاح على مدار الساعة، مع إحالة آمنة لمستشارٍ بشري.</p>
+      </article>
+
+      <article class="svc-card" data-reveal data-reveal-delay="180">
+        <div class="flex items-center justify-between">
+          <div class="svc-icon">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <span class="svc-num">03</span>
+        </div>
+        <h3 id="service-3-title">إدارة وتأسيس الأعمال</h3>
+        <p id="service-3-body">نظام متكامل لمتابعة تأسيس الشركات، استخراج التراخيص، ومتابعة القضايا بدقّة ومهنية عالية.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CITIZENSHIP READINESS ═══ -->
+<section id="citizenship-readiness" style="background:linear-gradient(180deg,#fff 0%, #F7F5F2 100%);">
+  <div class="container">
+    <div class="mb-10 md:mb-[55px]">
+      <div class="eyebrow-dark mb-4" id="citizenship-eyebrow">جاهزية الجنسية</div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6" data-reveal>
+        <h2 class="h-section max-w-[22ch]" id="citizenship-title">تحقّق بسرعة من جاهزيتك الأولية للتقدّم بطلب الجنسية الألمانية.</h2>
+        <p class="text-[14px] md:text-[15px] leading-[1.9] max-w-[38ch]" style="color:var(--mute);" id="citizenship-body">
+          اختر العناصر الأساسية المتوفرة لديك وسنمنحك قراءة أولية واضحة قبل التواصل مع فريقنا القانوني.
+        </p>
+      </div>
+    </div>
+
+    <div class="readiness-wrap" data-reveal data-reveal-delay="80">
+      <div class="readiness-grid">
+        <div class="readiness-panel">
+          <h3 class="font-black text-[24px] md:text-[28px] tracking-tight mb-2" id="citizenship-card-title">✨ جاهزية الجنسية</h3>
+          <p class="text-[14px] leading-[1.9]" style="color:var(--mute);" id="citizenship-card-body">
+            هذه ليست نتيجة قانونية نهائية، لكنها تساعدك على معرفة مدى قرب ملفك من المتطلبات الأساسية.
+          </p>
+
+          <div class="readiness-option-list">
+            <label class="readiness-option">
+              <span class="readiness-option-text" id="citizenship-option-1">إقامة 5 سنوات+</span>
+              <input type="checkbox" data-readiness-checkbox>
+            </label>
+            <label class="readiness-option">
+              <span class="readiness-option-text" id="citizenship-option-2">مستوى لغوي B1</span>
+              <input type="checkbox" data-readiness-checkbox>
+            </label>
+            <label class="readiness-option">
+              <span class="readiness-option-text" id="citizenship-option-3">عمل مستقر</span>
+              <input type="checkbox" data-readiness-checkbox>
+            </label>
+          </div>
+
+          <button class="btn-primary readiness-action" type="button" onclick="evaluateCitizenshipReadiness()">
+            <span id="citizenship-action">احصل على نصيحة ذكية ✨</span>
+          </button>
+        </div>
+
+        <div class="readiness-result" id="citizenship-result-card" data-state="idle">
+          <div class="readiness-kicker" id="citizenship-result-kicker">تقييم أولي</div>
+          <div class="readiness-score"><span id="citizenship-score">0/3</span><small id="citizenship-score-label">مؤشرات جاهزة</small></div>
+          <h3 class="font-black text-[26px] md:text-[32px] leading-[1.2] tracking-tight mb-3" id="citizenship-result-title">ابدأ بفحص سريع لملفك</h3>
+          <p class="text-[14px] md:text-[15px] leading-[1.9]" style="color:rgba(247,245,242,.86);" id="citizenship-result-body">
+            فعّل العناصر التي تنطبق عليك ثم اضغط الزر لنمنحك قراءة أولية عن مدى جاهزيتك الحالية.
+          </p>
+          <p class="readiness-note" id="citizenship-result-note">هذه القراءة استرشادية فقط ولا تُغني عن مراجعة قانونية فردية للحالة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="mb-10 md:mb-[55px]">
+      <div class="eyebrow-dark mb-3 md:mb-4" id="contact-eyebrow">تواصل</div>
+      <h2 class="h-section max-w-[22ch]" id="contact-title">احجز استشارتك الآن.</h2>
+    </div>
+
+    <div class="contact-wrap grid grid-cols-1 lg:grid-cols-12" data-reveal>
+      <!-- Info 38.2% -->
+      <div class="col-span-1 lg:col-span-5 p-8 lg:p-[55px] relative" style="background:#0A0A0A;">
+        <p class="text-[14px] md:text-[15px] leading-[1.9] mb-8 md:mb-[34px]" style="color:#CFC9C1;" id="contact-body">
+          اترك لنا رسالة وسنتواصل معك في أقرب وقت. مكتبنا متاح في دوسلدورف ومن خلال القنوات الرقمية على مدار الأسبوع.
+        </p>
+
+        <!-- إصلاح المحاذاة (flex-col items-start) -->
+        <div class="contact-item">
+          <div class="contact-ico">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          </div>
+          <div class="contact-meta flex flex-col items-start w-full">
+            <div class="contact-label" id="phone-label">رقم الهاتف</div>
+            <div class="contact-value num mt-1" dir="ltr" style="letter-spacing:.02em;">+49 1522 1388500</div>
+          </div>
+        </div>
+
+        <!-- إصلاح المحاذاة -->
+        <div class="contact-item">
+          <div class="contact-ico">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <div class="contact-meta flex flex-col items-start w-full">
+            <div class="contact-label" id="email-label">البريد الإلكتروني</div>
+            <div class="contact-value mt-1 text-sm md:text-base" dir="ltr">service@hilfe24.de</div>
+          </div>
+        </div>
+
+        <div class="contact-item border-none">
+          <div class="contact-ico">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <div class="contact-meta flex flex-col items-start w-full">
+            <div class="contact-label" id="address-label">العنوان</div>
+            <div class="contact-value mt-1" style="font-size:14.5px;line-height:1.6;text-align:start;" id="contact-address-value">Kölner Str. 216A<br>40227 Düsseldorf</div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 left-8 right-8 hidden lg:flex items-center gap-2 text-[11px] font-latin tracking-[.2em]" style="color:var(--mute-2);">
+          <span class="w-8 h-[1px] bg-white/20"></span>
+          <span>HILFE24 · DE</span>
+        </div>
+      </div>
+
+      <!-- Form 61.8% -->
+      <div class="col-span-1 lg:col-span-7 p-8 lg:p-[55px]" style="background:#111;">
+        <form id="contactForm" class="space-y-5 md:space-y-[21px]">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[21px]">
+            <div>
+              <label class="block text-[11px] font-latin tracking-[.2em] mb-2" style="color:var(--mute-2);" id="form-name-label">الاسم الكامل</label>
+              <input type="text" placeholder="أدخل اسمك" class="input" id="form-name-input" name="name" required>
+            </div>
+            <div>
+              <label class="block text-[11px] font-latin tracking-[.2em] mb-2" style="color:var(--mute-2);" id="form-phone-label">رقم الهاتف</label>
+              <input type="tel" placeholder="+49 ..." class="input" id="form-phone-input" name="phone" required>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-latin tracking-[.2em] mb-2" style="color:var(--mute-2);" id="consultation-label">نوع الاستشارة</label>
+            <select class="input" style="appearance:none;background-image:none;" id="consultation-type-input" name="consultation_type" required>
+              <option id="consultation-option-1">إقامة / تصاريح</option>
+              <option id="consultation-option-2">الجنسية الألمانية</option>
+              <option id="consultation-option-3">الاعتراف بالشهادات</option>
+              <option id="consultation-option-4">تأسيس شركة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-latin tracking-[.2em] mb-2" style="color:var(--mute-2);" id="form-message-label">رسالتك</label>
+            <textarea rows="4" placeholder="أخبرنا باحتياجك..." class="input" id="form-message-input" name="message" required></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 md:pt-[13px]">
+            <p class="text-[12px] leading-relaxed" style="color:var(--mute-2);" id="contact-consent-text">بالنقر على إرسال، أنت توافق على <br class="hidden sm:block"><a onclick="openModal('modal-privacy')" class="underline cursor-pointer" style="color:#F7F5F2;">سياسة الخصوصية</a>.</p>
+            <button type="submit" id="contact-submit-btn" class="submit-pill w-full sm:w-auto justify-center">
+              <span id="submit-label">إرسال الطلب</span>
+              <span class="arrow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="display:block;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <p id="success-msg" role="status" aria-live="polite" class="hidden font-bold text-sm pt-2 text-center sm:text-right">تم إرسال طلبك بنجاح، سنتواصل معك قريباً.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="pt-[60px] md:pt-[89px] pb-[34px] no-print">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[34px] mb-10 md:mb-[55px]">
+      
+      <!-- Brand Logo 2 (Footer) -->
+      <div class="col-span-1 md:col-span-5">
+        <div class="mb-5 md:mb-6">
+          <img src="site Hlfie24/SVG/2.svg" alt="Hilfe Logo" class="h-12 md:h-16 w-auto object-contain">
+        </div>
+        <p class="text-[14px] leading-[1.9]" style="color:#CFC9C1;max-width:38ch;" id="footer-body">شريكك الاستراتيجي للاستشارات القانونية وحلول الأعمال في ألمانيا.</p>
+        <div class="mt-5 md:mt-6 flex items-center gap-2 text-[13px]" style="color:#CFC9C1;">
+          <svg class="w-4 h-4" style="color:var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <span dir="ltr" id="footer-address">Kölner Str. 216A, 40227 Düsseldorf</span>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="col-span-1 sm:col-span-6 md:col-span-3">
+        <h4 class="text-white font-bold text-[14px] mb-4 md:mb-[21px] font-latin tracking-[.15em]" id="footer-documents-heading">DOCUMENTS</h4>
+        <ul class="space-y-3 text-[14px]" style="color:#CFC9C1;">
+          <li><a href="https://www.bamf.de/SharedDocs/Anlagen/DE/AsylFluechtlingsschutz/Asylverfahren/Antrag-auf-Aufenthaltstitel.pdf" class="flex items-center gap-2 group">
+            <span id="doc-1-title">Antrag auf Aufenthaltstitel</span>
+            <svg class="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a><span class="text-[11px]" style="color:var(--mute-2);" id="doc-1-subtitle">طلب إقامة</span></li>
+
+          <li class="pt-2"><a href="documents/generalvollmacht.html" class="cursor-pointer flex items-center gap-2 group">
+            <span id="doc-2-title">Generalvollmacht</span>
+            <svg class="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </a><span class="text-[11px]" style="color:var(--mute-2);" id="doc-2-subtitle">نموذج توكيل عام</span></li>
+
+          <li class="pt-2"><a href="https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html" class="flex items-center gap-2 group">
+            <span id="doc-3-title">Checkliste Einbürgerung</span>
+            <svg class="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a><span class="text-[11px]" style="color:var(--mute-2);" id="doc-3-subtitle">قائمة الجنسية</span></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-span-1 sm:col-span-6 md:col-span-2">
+        <h4 class="text-white font-bold text-[14px] mb-4 md:mb-[21px] font-latin tracking-[.15em]" id="footer-legal-heading">LEGAL</h4>
+        <ul class="space-y-3 text-[14px]" style="color:#CFC9C1;">
+          <li><a href="documents/impressum.html" class="cursor-pointer" id="legal-impressum">Impressum</a></li>
+          <li><a href="documents/datenschutz.html" class="cursor-pointer" id="legal-data">Datenschutz</a></li>
+          <li><a onclick="openModal('modal-disclaimer')" class="cursor-pointer" id="legal-disclaimer">إخلاء المسؤولية</a></li>
+          <li><a onclick="openModal('modal-privacy')" class="cursor-pointer" id="legal-privacy">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-span-1 md:col-span-2">
+        <h4 class="text-white font-bold text-[14px] mb-4 md:mb-[21px] font-latin tracking-[.15em]" id="footer-contact-heading">CONTACT</h4>
+        <ul class="space-y-3 text-[14px]" style="color:#CFC9C1;">
+          <li class="num footer-contact-link">+49 1522 1388500</li>
+          <li class="footer-contact-link">service@hilfe24.de</li>
+          <li class="text-[12px] pt-2" style="color:var(--mute-2);" id="office-hours">الاثنين — الجمعة · 9:00 – 18:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" style="background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);"></div>
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[12px] text-center" style="color:var(--mute-2);">
+      <span id="footer-copyright">© 2026 Hilfe24 Beratung & Consulting. جميع الحقوق محفوظة.</span>
+      <span class="font-latin tracking-[.2em]" id="footer-crafted">CRAFTED IN DÜSSELDORF</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ MODALS ═══ -->
+<!-- Impressum -->
+<div id="modal-impressum" class="modal-overlay" onclick="outside(event,'modal-impressum')">
+  <div class="modal-content" dir="ltr">
+    <div class="modal-head no-print">
+      <div>
+        <div class="text-[11px] font-latin tracking-[.2em]" style="color:var(--mute);">LEGAL DOCUMENT</div>
+        <div class="font-black text-lg">Impressum</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="icon-btn" onclick="window.print()" title="Print"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+        <button class="icon-btn" onclick="closeModal('modal-impressum')"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h1>Impressum</h1>
+      <p><strong>JuraSolutions Rechtsanwaltsgesellschaft mbH</strong></p>
+      <p>Vertreten durch die Geschäftsführer<br>
+        Rechtsanwälte Karlheinz Kutschenreiter, Nikolai Kröger<br>
+        HRB 7765 AG Wetzlar<br>
+        Kalteiche Ring 46<br>
+        35708 Haiger<br>
+        Telefon: +49 2736 20096 50<br>
+        E-Mail: service@jurasolutions.de<br>
+        StNr: DE267566152</p>
+
+      <h2>Berufshaftpflichtversicherung</h2>
+      <p>R+V Allgemeine Versicherung AG<br>
+        Raiffeisenplatz 1<br>
+        65189 Wiesbaden<br>
+        www.ruv.de<br>
+        Tel: 0800 533-1116</p>
+    </div>
+  </div>
+</div>
+
+<!-- Datenschutz -->
+<div id="modal-datenschutz" class="modal-overlay" onclick="outside(event,'modal-datenschutz')">
+  <div class="modal-content" dir="ltr">
+    <div class="modal-head no-print">
+      <div>
+        <div class="text-[11px] font-latin tracking-[.2em]" style="color:var(--mute);">LEGAL DOCUMENT</div>
+        <div class="font-black text-lg">Datenschutz-Erklärung</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="icon-btn" onclick="window.print()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+        <button class="icon-btn" onclick="closeModal('modal-datenschutz')"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h1>Datenschutz-Erklärung</h1>
+      <p><strong>im Sinne der Art. 13 und 14 DS-GVO (Informationspflichten)</strong></p>
+      <h2>1. Name und Kontaktdaten des Verantwortlichen</h2>
+      <p>Kontaktdaten des Unternehmens (Verantwortlicher):<br>
+        <strong>JuraSolutions Rechtsanwaltsgesellschaft mbH</strong><br>
+        Kalteiche Ring 46, 35708 Haiger, Deutschland<br>
+        Telefon: +49 (0) 2736 20096 50<br>
+        E-Mail: service@jurasolutions.de</p>
+    </div>
+  </div>
+</div>
+
+<!-- Disclaimer -->
+<div id="modal-disclaimer" class="modal-overlay" onclick="outside(event,'modal-disclaimer')">
+  <div class="modal-content" dir="rtl">
+    <div class="modal-head no-print">
+      <div>
+        <div class="text-[11px] font-latin tracking-[.2em]" style="color:var(--mute);">إخلاء المسؤولية</div>
+        <div class="font-black text-lg">Disclaimer</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="icon-btn" onclick="window.print()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+        <button class="icon-btn" onclick="closeModal('modal-disclaimer')"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h1>إخلاء المسؤولية</h1>
+      <h2>محتوى الموقع</h2>
+      <p>تمّ إعداد محتوى هذا الموقع بأقصى درجات العناية. إلا أنّنا لا نتحمّل أي ضمان فيما يتعلّق بصحة المحتوى أو اكتماله أو حداثته. استخدام المعلومات المتاحة يتم على مسؤولية المستخدم الشخصية.</p>
+      <h2>الروابط الخارجية</h2>
+      <p>يحتوي هذا الموقع على روابط إلى مواقع خارجية تابعة لجهات ثالثة، لا يملك Hilfe24 أي تأثير على محتواها. لذلك لا نتحمّل أي مسؤولية عن هذه المحتويات الخارجية.</p>
+      <h2>الاستشارة القانونية</h2>
+      <p>المعلومات المقدّمة على هذا الموقع أو من خلال المساعد الذكي ليست بديلاً عن الاستشارة القانونية الفرديّة، وإنما هي توجيه عامّ. لأي قرار ملزم، يُرجى التواصل مع أحد مستشارينا المعتمدين.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy -->
+<div id="modal-privacy" class="modal-overlay" onclick="outside(event,'modal-privacy')">
+  <div class="modal-content" dir="rtl">
+    <div class="modal-head no-print">
+      <div>
+        <div class="text-[11px] font-latin tracking-[.2em]" style="color:var(--mute);">سياسة الخصوصية</div>
+        <div class="font-black text-lg">Privacy Policy</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="icon-btn" onclick="window.print()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+        <button class="icon-btn" onclick="closeModal('modal-privacy')"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h1>سياسة الخصوصية</h1>
+      <h2>1. جمع البيانات</h2>
+      <p>نقوم بجمع المعلومات التي تزوّدنا بها طوعاً عند تعبئة نموذج التواصل أو عند التفاعل مع المساعد الذكي. تشمل هذه المعلومات: الاسم، رقم الهاتف، البريد الإلكتروني ومحتوى الرسالة.</p>
+      <h2>2. استخدام البيانات</h2>
+      <p>تُستخدم بياناتك الشخصية حصراً لغرض الردّ على استفسارك وتقديم الخدمة الاستشارية المطلوبة. لا نُشارك بياناتك مع أي جهة ثالثة دون إذنك الصريح.</p>
+      <h2>3. التواصل</h2>
+      <p>لأي استفسار يتعلّق بالخصوصية، يُرجى التواصل على: <strong>service@hilfe24.de</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- Vollmacht -->
+<div id="modal-vollmacht" class="modal-overlay" onclick="outside(event,'modal-vollmacht')">
+  <div class="modal-content" dir="ltr">
+    <div class="modal-head no-print">
+      <div>
+        <div class="text-[11px] font-latin tracking-[.2em]" style="color:var(--mute);">MUSTER · VORLAGE</div>
+        <div class="font-black text-lg">Generalvollmacht</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="icon-btn" onclick="window.print()" title="Drucken"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+        <button class="icon-btn" onclick="closeModal('modal-vollmacht')"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h1>Generalvollmacht</h1>
+      <p>Hiermit erteile ich / erteilen wir,</p>
+      <p>______________________________________________<br>
+        <span style="color:var(--mute);font-size:13px;">[Name, Vorname, ggf. Firma, Adresse]</span></p>
+      <p>Herrn / Frau</p>
+      <p>______________________________________________<br>
+        <span style="color:var(--mute);font-size:13px;">[Name, Vorname, Adresse]</span></p>
+      <p>mit sofortiger Wirkung [oder: mit Wirkung ab dem __________]</p>
+      <p><strong>Generalvollmacht.</strong></p>
+
+      <p>Der Bevollmächtigte ist berechtigt, sämtliche Angelegenheiten für mich / uns / die Gesellschaft wahrzunehmen. Er ist befugt, für mich / uns / die Gesellschaft in gesetzlicher Weise ohne Einschränkung jede rechtlich bedeutsame Handlung vorzunehmen, die von mir / uns / der Gesellschaft und mir / uns / der Gesellschaft gegenüber nach dem Gesetz vorgenommen werden kann, und zwar mit denselben Wirkungen, wie wenn ich / wir / die Gesellschaft selbst gehandelt hätte.</p>
+
+      <div style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:24px md:gap:48px;">
+        <div>
+          <div style="border-top:1px solid #000;padding-top:8px;font-size:12px md:font-size:13px;">Ort / Datum / Unterschrift Vollmachtgeber</div>
+        </div>
+        <div>
+          <div style="border-top:1px solid #000;padding-top:8px;font-size:12px md:font-size:13px;">Ort / Datum / Unterschrift Bevollmächtigter <span style="color:var(--mute);">(entgegengenommen)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI Chat FAB -->
+<button class="chat-fab no-print" onclick="toggleAIChat()" aria-label="استشارة فورية" id="chat-fab">
+  <svg id="chat-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+</button>
+
+<!-- Chat window -->
+<div id="ai-chat-window" class="chat-window fixed z-[90] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-black/5 no-print" style="opacity:0;pointer-events:none;transform:translateY(12px);transition:all .25s ease;">
+  <div class="p-3 md:p-4 flex items-center justify-between" style="background:var(--ink);color:#fff;border-bottom:3px solid var(--accent);">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center font-black text-xs md:text-sm" style="background:var(--accent);">AI</div>
+      <div>
+        <div class="text-xs md:text-sm font-bold" id="chat-title">مساعد Hilfe24</div>
+        <div class="text-[9px] md:text-[10px] flex items-center gap-1.5" style="color:#CFC9C1;"><span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> <span id="chat-status">متصل الآن</span></div>
+      </div>
+    </div>
+    <button onclick="toggleAIChat()" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg></button>
+  </div>
+  <div id="chat-messages" class="flex-1 p-3 md:p-4 overflow-y-auto space-y-3" style="background:#FAF8F4;">
+    <div class="bg-white p-3 rounded-xl border border-black/5 text-[12px] md:text-[13px] leading-relaxed max-w-[85%]" id="chat-welcome-message">مرحباً بك في Hilfe24. أنا مساعدك الذكي — كيف يمكنني دعمك اليوم؟</div>
+  </div>
+  <div class="p-2 md:p-3 bg-white border-t border-black/5">
+    <div class="chat-input-row">
+      <input id="ai-input" type="text" placeholder="اكتب سؤالك..." class="flex-1 px-3 bg-transparent outline-none text-xs md:text-sm" onkeypress="if(event.key==='Enter')sendAIMessage()">
+      <button id="ai-send-btn" onclick="sendAIMessage()" class="chat-send-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="display:block;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang='ar';
+  const translations = {
+    ar: {
+      title: `Hilfe24 — استشارات قانونية وحلول أعمال`,
+      text: {
+        navServices: `خدماتنا`,
+        navData: `بالأرقام`,
+        navContact: `تواصل`,
+        navCta: `احجز استشارة`,
+        heroEyebrow: `المساعد الذكي متاح الآن`,
+        heroTitleLine1: `الاستشارات الموثوقة`,
+        heroTitleLine2: `لدعم إقامتك ومستقبلك.`,
+        heroBody: `في Hilfe24، نجمع بين الخبرة القانونية العميقة والتكنولوجيا الحديثة لتقديم حلول سريعة ومضمونة حول الإقامات، الجنسية الألمانية، والاعتراف بالشهادات.`,
+        heroPrimary: `استشارة فورية بالذكاء الاصطناعي`,
+        heroSecondary: `تعرّف على خدماتنا`,
+        statAcceptance: `نسبة قبول الملفات`,
+        statCases: `ملف ناجح في ألمانيا`,
+        statExperience: `خبرة قانونية`,
+        mediaTag: `— استشارات العملاء · دوسلدورف`,
+        trustChipLabel: `ملف ناجح في ألمانيا`,
+        responseTimeLabel: `زمن الاستجابة`,
+        responseTimeStatus: `متصلون الآن`,
+        dataEyebrow: `بالأرقام`,
+        dataTitle: `نتائج حقيقية، موثّقة، وقابلة للقياس.`,
+        dataBody: `نعتمد على منهجية متدرّجة تستند إلى الخبرة القانونية الطويلة وتُعزَّز بأدوات الذكاء الاصطناعي لمراجعة الملفات.`,
+        acceptanceRateLabel: `نسبة القبول`,
+        acceptanceRateBody: `ثقة مطلقة في كل ملف يُشرف عليه خبراؤنا — منذ التحليل الأوّلي وحتى الموافقة النهائية.`,
+        distributionEyebrow: `توزيع الملفات`,
+        distributionTitle: `تصاريح الإقامة — 2025`,
+        smartExplainBtn: `شرح ذكي ↗`,
+        distributionWork: `إقامة عمل`,
+        distributionFamily: `لم شمل العائلة`,
+        distributionStudy: `دراسة`,
+        distributionAsylum: `لجوء`,
+        distributionOther: `أخرى`,
+        servicesEyebrow: `خدماتنا`,
+        servicesTitle: `استشارات قانونية مبنيّة على التكنولوجيا.`,
+        servicesBody: `ثلاث خدمات جوهرية، مصمّمة على منهجية دقيقة ومدعومة بخبرة قانونية طويلة.`,
+        service1Title: `تحليل العقود بالـ AI`,
+        service1Body: `أدوات متقدّمة لفحص العقود وتحديد الثغرات القانونية في ثوانٍ معدودة، لضمان أمان أعمالك بأعلى المعايير.`,
+        service2Title: `الاستشارات الرقمية`,
+        service2Body: `إجابات فورية لمسائلك القانونية من خلال مساعدنا الذكي المتاح على مدار الساعة، مع إحالة آمنة لمستشارٍ بشري.`,
+        service3Title: `إدارة وتأسيس الأعمال`,
+        service3Body: `نظام متكامل لمتابعة تأسيس الشركات، استخراج التراخيص، ومتابعة القضايا بدقّة ومهنية عالية.`,
+        citizenshipEyebrow: `جاهزية الجنسية`,
+        citizenshipTitle: `تحقّق بسرعة من جاهزيتك الأولية للتقدّم بطلب الجنسية الألمانية.`,
+        citizenshipBody: `اختر العناصر الأساسية المتوفرة لديك وسنمنحك قراءة أولية واضحة قبل التواصل مع فريقنا القانوني.`,
+        citizenshipCardTitle: `✨ جاهزية الجنسية`,
+        citizenshipCardBody: `هذه ليست نتيجة قانونية نهائية، لكنها تساعدك على معرفة مدى قرب ملفك من المتطلبات الأساسية.`,
+        citizenshipOption1: `إقامة 5 سنوات+`,
+        citizenshipOption2: `مستوى لغوي B1`,
+        citizenshipOption3: `عمل مستقر`,
+        citizenshipAction: `احصل على نصيحة ذكية ✨`,
+        citizenshipResultKicker: `تقييم أولي`,
+        citizenshipScoreLabel: `مؤشرات جاهزة`,
+        citizenshipResultIdleTitle: `ابدأ بفحص سريع لملفك`,
+        citizenshipResultIdleBody: `فعّل العناصر التي تنطبق عليك ثم اضغط الزر لنمنحك قراءة أولية عن مدى جاهزيتك الحالية.`,
+        citizenshipResultLowTitle: `ملفك يحتاج إلى تجهيز إضافي`,
+        citizenshipResultLowBody: `هناك أساس جيد للبدء، لكنك ما زلت بحاجة إلى استكمال عناصر رئيسية قبل أن يصبح التقديم أقوى.`,
+        citizenshipResultMediumTitle: `أنت قريب من الجاهزية`,
+        citizenshipResultMediumBody: `ملفك يظهر مؤشرات جيدة، وغالبًا ينقصه عنصر أو عنصران فقط قبل التقدّم بثقة أكبر.`,
+        citizenshipResultReadyTitle: `مؤشراتك الأولية قوية`,
+        citizenshipResultReadyBody: `بحسب هذه القراءة السريعة، لديك قاعدة جيدة لبدء مراجعة قانونية فعلية لطلب الجنسية.`,
+        citizenshipResultNote: `هذه القراءة استرشادية فقط ولا تُغني عن مراجعة قانونية فردية للحالة.`,
+        contactEyebrow: `تواصل`,
+        contactTitle: `احجز استشارتك الآن.`,
+        contactBody: `اترك لنا رسالة وسنتواصل معك في أقرب وقت. مكتبنا متاح في دوسلدورف ومن خلال القنوات الرقمية على مدار الأسبوع.`,
+        phoneLabel: `رقم الهاتف`,
+        emailLabel: `البريد الإلكتروني`,
+        addressLabel: `العنوان`,
+        formNameLabel: `الاسم الكامل`,
+        formPhoneLabel: `رقم الهاتف`,
+        consultationLabel: `نوع الاستشارة`,
+        consultationOption1: `إقامة / تصاريح`,
+        consultationOption2: `الجنسية الألمانية`,
+        consultationOption3: `الاعتراف بالشهادات`,
+        consultationOption4: `تأسيس شركة`,
+        formMessageLabel: `رسالتك`,
+        submitLabel: `إرسال الطلب`,
+        successMsg: `تم الإرسال بنجاح! سنتواصل معك قريباً.`,
+        footerBody: `شريكك الاستراتيجي للاستشارات القانونية وحلول الأعمال في ألمانيا.`,
+        footerDocumentsHeading: `المستندات`,
+        doc1Title: `طلب الحصول على تصريح إقامة`,
+        doc1Subtitle: `طلب إقامة`,
+        doc2Title: `التوكيل العام`,
+        doc2Subtitle: `نموذج توكيل عام`,
+        doc3Title: `قائمة التحقق للجنسية`,
+        doc3Subtitle: `قائمة الجنسية`,
+        footerLegalHeading: `قانوني`,
+        legalImpressum: `البيانات القانونية`,
+        legalData: `حماية البيانات`,
+        legalDisclaimer: `إخلاء المسؤولية`,
+        legalPrivacy: `سياسة الخصوصية`,
+        footerContactHeading: `تواصل`,
+        officeHours: `الاثنين — الجمعة · 9:00 – 18:00`,
+        footerCopyright: `© 2026 Hilfe24 Beratung & Consulting. جميع الحقوق محفوظة.`,
+        footerCrafted: `صُنع في دوسلدورف`,
+        chatTitle: `مساعد Hilfe24`,
+        chatStatus: `متصل الآن`,
+        chatWelcomeMessage: `مرحباً بك في Hilfe24. أنا مساعدك الذكي — كيف يمكنني دعمك اليوم؟`,
+        chatThinking: `جارٍ تحضير الرد...`,
+        chatError: `تعذر الوصول إلى المساعد حالياً. حاول مرة أخرى أو استخدم نموذج التواصل.`,
+        chatLocalFileError: `الشات الحقيقي يعمل بعد تشغيل الموقع عبر خادم محلي أو بعد نشره على Vercel.`
+      },
+      html: {
+        contactConsentText: `بالنقر على إرسال، أنت توافق على <br class="hidden sm:block"><a onclick="openModal('modal-privacy')" class="underline cursor-pointer" style="color:#F7F5F2;">سياسة الخصوصية</a>.`
+      },
+      attrs: {
+        chatFab: { 'aria-label': `استشارة فورية` },
+        aiInput: { placeholder: `اكتب سؤالك...` },
+        formNameInput: { placeholder: `أدخل اسمك` },
+        formPhoneInput: { placeholder: `+49 ...` },
+        formMessageInput: { placeholder: `أخبرنا باحتياجك...` }
+      }
+    },
+    de: {
+      title: `Hilfe24 — Beratung & Consulting`,
+      text: {
+        navServices: `Leistungen`,
+        navData: `Zahlen`,
+        navContact: `Kontakt`,
+        navCta: `Beratung buchen`,
+        heroEyebrow: `Der smarte Assistent ist jetzt verfügbar`,
+        heroTitleLine1: `Verlässliche Beratung`,
+        heroTitleLine2: `für Aufenthalt und Zukunft in Deutschland.`,
+        heroBody: `Bei Hilfe24 verbinden wir fundierte Rechtskompetenz mit moderner Technologie, um schnelle und verlässliche Lösungen für Aufenthaltstitel, Einbürgerung und Anerkennung von Abschlüssen zu bieten.`,
+        heroPrimary: `Sofortberatung mit KI`,
+        heroSecondary: `Unsere Leistungen`,
+        statAcceptance: `Annahmequote`,
+        statCases: `erfolgreiche Fälle in Deutschland`,
+        statExperience: `Jahre Rechtserfahrung`,
+        mediaTag: `— Mandatsberatung · Düsseldorf`,
+        trustChipLabel: `erfolgreiche Fälle in Deutschland`,
+        responseTimeLabel: `ANTWORTZEIT`,
+        responseTimeStatus: `Jetzt online`,
+        dataEyebrow: `Zahlen`,
+        dataTitle: `Echte Ergebnisse, dokumentiert und messbar.`,
+        dataBody: `Unsere Methodik verbindet langjährige Rechtserfahrung mit KI-gestützter Aktenprüfung für eine schnellere Fallbewertung.`,
+        acceptanceRateLabel: `ANNAHMEQUOTE`,
+        acceptanceRateBody: `Maximales Vertrauen in jeden Fall, den unser Team begleitet — von der ersten Analyse bis zur finalen Entscheidung.`,
+        distributionEyebrow: `Fallverteilung`,
+        distributionTitle: `Aufenthaltstitel — 2025`,
+        smartExplainBtn: `Smarte Erklärung ↗`,
+        distributionWork: `Arbeit`,
+        distributionFamily: `Familiennachzug`,
+        distributionStudy: `Studium`,
+        distributionAsylum: `Asyl`,
+        distributionOther: `Sonstiges`,
+        servicesEyebrow: `Leistungen`,
+        servicesTitle: `Rechtsberatung mit Technologie-Fokus.`,
+        servicesBody: `Drei Kernleistungen, strukturiert, präzise und getragen von langjähriger juristischer Erfahrung.`,
+        service1Title: `KI-Vertragsanalyse`,
+        service1Body: `Fortschrittliche Tools prüfen Verträge in Sekunden und erkennen rechtliche Risiken, damit Ihr Geschäft sicher aufgestellt ist.`,
+        service2Title: `Digitale Beratung`,
+        service2Body: `Schnelle Antworten auf Ihre Rechtsfragen über unseren smarten Assistenten — mit sicherer Übergabe an eine menschliche Fachberatung.`,
+        service3Title: `Unternehmensaufbau & Management`,
+        service3Body: `Ganzheitliche Begleitung bei Gründung, Genehmigungen und laufenden Verfahren — präzise, effizient und professionell.`,
+        citizenshipEyebrow: `Einbürgerungs-Check`,
+        citizenshipTitle: `Prüfen Sie in wenigen Sekunden, wie nah Ihr Fall den Grundvoraussetzungen für die deutsche Einbürgerung ist.`,
+        citizenshipBody: `Wählen Sie die Punkte aus, die bereits auf Sie zutreffen, und erhalten Sie eine erste strukturierte Einschätzung.`,
+        citizenshipCardTitle: `✨ Einbürgerungs-Check`,
+        citizenshipCardBody: `Dies ist keine verbindliche Rechtsberatung, aber eine schnelle Orientierung vor dem Gespräch mit unserem Team.`,
+        citizenshipOption1: `Aufenthalt seit 5+ Jahren`,
+        citizenshipOption2: `Sprachniveau B1`,
+        citizenshipOption3: `Stabile Arbeit`,
+        citizenshipAction: `Smarte Einschätzung erhalten ✨`,
+        citizenshipResultKicker: `Ersteinschätzung`,
+        citizenshipScoreLabel: `erfüllte Punkte`,
+        citizenshipResultIdleTitle: `Starten Sie mit einer Kurzprüfung`,
+        citizenshipResultIdleBody: `Aktivieren Sie die passenden Punkte und lassen Sie sich eine erste Einschätzung zu Ihrer aktuellen Einbürgerungsreife anzeigen.`,
+        citizenshipResultLowTitle: `Ihr Fall braucht noch Vorbereitung`,
+        citizenshipResultLowBody: `Sie haben bereits eine Grundlage, aber wichtige Voraussetzungen sollten noch aufgebaut oder nachgewiesen werden.`,
+        citizenshipResultMediumTitle: `Sie sind nah an der Grundreife`,
+        citizenshipResultMediumBody: `Ihr Profil wirkt bereits solide. Wahrscheinlich fehlen noch ein oder zwei Kernpunkte für einen stärkeren Antrag.`,
+        citizenshipResultReadyTitle: `Ihre Ausgangslage wirkt stark`,
+        citizenshipResultReadyBody: `Nach dieser schnellen Prüfung sprechen mehrere Indikatoren dafür, dass sich eine konkrete juristische Vorprüfung jetzt lohnt.`,
+        citizenshipResultNote: `Diese Einschätzung ist nur eine erste Orientierung und ersetzt keine individuelle Rechtsprüfung.`,
+        contactEyebrow: `Kontakt`,
+        contactTitle: `Beratung jetzt anfragen.`,
+        contactBody: `Schreiben Sie uns, und wir melden uns schnellstmöglich. Unser Büro in Düsseldorf und unsere digitalen Kanäle sind die ganze Woche für Sie erreichbar.`,
+        phoneLabel: `Telefon`,
+        emailLabel: `E-Mail`,
+        addressLabel: `Adresse`,
+        formNameLabel: `Vollständiger Name`,
+        formPhoneLabel: `Telefonnummer`,
+        consultationLabel: `Beratungsart`,
+        consultationOption1: `Aufenthalt / Titel`,
+        consultationOption2: `Einbürgerung`,
+        consultationOption3: `Anerkennung von Abschlüssen`,
+        consultationOption4: `Unternehmensgründung`,
+        formMessageLabel: `Ihre Nachricht`,
+        submitLabel: `Anfrage senden`,
+        successMsg: `Erfolgreich gesendet! Wir melden uns in Kürze.`,
+        footerBody: `Ihr strategischer Partner für Rechtsberatung und Business-Lösungen in Deutschland.`,
+        footerDocumentsHeading: `DOKUMENTE`,
+        doc1Title: `Antrag auf Aufenthaltstitel`,
+        doc1Subtitle: `Aufenthalt beantragen`,
+        doc2Title: `Generalvollmacht`,
+        doc2Subtitle: `Vollmacht-Vorlage`,
+        doc3Title: `Checkliste Einbürgerung`,
+        doc3Subtitle: `Einbürgerungs-Check`,
+        footerLegalHeading: `RECHTLICH`,
+        legalImpressum: `Impressum`,
+        legalData: `Datenschutz`,
+        legalDisclaimer: `Haftungsausschluss`,
+        legalPrivacy: `Datenschutzrichtlinie`,
+        footerContactHeading: `KONTAKT`,
+        officeHours: `Montag — Freitag · 9:00 – 18:00`,
+        footerCopyright: `© 2026 Hilfe24 Beratung & Consulting. Alle Rechte vorbehalten.`,
+        footerCrafted: `CRAFTED IN DÜSSELDORF`,
+        chatTitle: `Hilfe24 Assistent`,
+        chatStatus: `Jetzt online`,
+        chatWelcomeMessage: `Willkommen bei Hilfe24. Ich bin Ihr smarter Assistent — wie kann ich Sie heute unterstützen?`,
+        chatThinking: `Antwort wird vorbereitet...`,
+        chatError: `Der Assistent ist momentan nicht erreichbar. Bitte versuchen Sie es erneut oder nutzen Sie das Kontaktformular.`,
+        chatLocalFileError: `Der Live-Chat funktioniert erst, wenn die Website über einen Server läuft oder auf Vercel bereitgestellt ist.`
+      },
+      html: {
+        contactConsentText: `Mit dem Senden stimmen Sie unserer <br class="hidden sm:block"><a onclick="openModal('modal-privacy')" class="underline cursor-pointer" style="color:#F7F5F2;">Datenschutzrichtlinie</a> zu.`
+      },
+      attrs: {
+        chatFab: { 'aria-label': `Sofortberatung` },
+        aiInput: { placeholder: `Schreiben Sie Ihre Frage...` },
+        formNameInput: { placeholder: `Geben Sie Ihren Namen ein` },
+        formPhoneInput: { placeholder: `+49 ...` },
+        formMessageInput: { placeholder: `Beschreiben Sie Ihr Anliegen...` }
+      }
+    }
+  };
+
+  const GERMAN_TEXT_FIXES = [
+    ['\u00C3\u00A4', '\u00E4'],
+    ['\u00C3\u0084', '\u00C4'],
+    ['\u00C3\u00B6', '\u00F6'],
+    ['\u00C3\u0096', '\u00D6'],
+    ['\u00C3\u00BC', '\u00FC'],
+    ['\u00C3\u009C', '\u00DC'],
+    ['\u00C3\u009F', '\u00DF'],
+    ['\u00C3\u00A9', '\u00E9'],
+    ['\u00C3\u00A8', '\u00E8'],
+    ['\u00E2\u20AC\u201D', '\u2014'],
+    ['\u00E2\u20AC\u201C', '\u2013'],
+    ['\u00E2\u20AC\u017E', '\u201E'],
+    ['\u00E2\u20AC\u015C', '\u201C'],
+    ['\u00E2\u20AC\u009D', '\u201D'],
+    ['\u00E2\u20AC\u2122', '\u2019'],
+    ['\u00E2\u2020\u2014', '\u2197'],
+    ['\u00C2\u00B7', '\u00B7'],
+    ['\u00C2\u00A9', '\u00A9'],
+    ['\u00C2', ''],
+  ];
+
+  function fixGermanText(value){
+    if(typeof value !== 'string'){
+      return value;
+    }
+
+    return GERMAN_TEXT_FIXES.reduce((output, [broken, fixed]) => (
+      output.split(broken).join(fixed)
+    ), value).normalize('NFC');
+  }
+
+  function localizeValue(value, lang){
+    return lang === 'de' ? fixGermanText(value) : value;
+  }
+
+  function repairGermanDom(root = document.body){
+    if(!root){
+      return;
+    }
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node){
+        const parentTag = node.parentElement?.tagName;
+        if(!node.nodeValue || !node.nodeValue.trim() || parentTag === 'SCRIPT' || parentTag === 'STYLE'){
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const textNodes = [];
+    while(walker.nextNode()){
+      textNodes.push(walker.currentNode);
+    }
+
+    textNodes.forEach((node) => {
+      const repaired = fixGermanText(node.nodeValue);
+      if(repaired !== node.nodeValue){
+        node.nodeValue = repaired;
+      }
+    });
+
+    root.querySelectorAll('[title],[placeholder],[aria-label]').forEach((el) => {
+      ['title', 'placeholder', 'aria-label'].forEach((attr) => {
+        const value = el.getAttribute(attr);
+        if(!value) return;
+        const repaired = fixGermanText(value);
+        if(repaired !== value){
+          el.setAttribute(attr, repaired);
+        }
+      });
+    });
+  }
+
+  function toDomId(key){
+    return key
+      .replace(/([a-z])([A-Z])/g, '$1-$2')
+      .replace(/([a-zA-Z])([0-9])/g, '$1-$2')
+      .replace(/([0-9])([a-zA-Z])/g, '$1-$2')
+      .toLowerCase();
+  }
+
+  function applyTranslations(lang){
+    const t = translations[lang];
+
+    document.title = localizeValue(t.title, lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+
+    Object.entries(t.text).forEach(([id, value]) => {
+      const el = document.getElementById(toDomId(id));
+      if (el) el.textContent = localizeValue(value, lang);
+    });
+
+    Object.entries(t.html).forEach(([id, value]) => {
+      const el = document.getElementById(toDomId(id));
+      if (el) el.innerHTML = localizeValue(value, lang);
+    });
+
+    Object.entries(t.attrs).forEach(([id, attrs]) => {
+      const el = document.getElementById(toDomId(id));
+      if (!el) return;
+      Object.entries(attrs).forEach(([attr, value]) => el.setAttribute(attr, localizeValue(value, lang)));
+    });
+
+    repairGermanDom();
+  }
+  
+  function setLang(lang){
+    currentLang=lang;
+    applyTranslations(lang);
+    renderCitizenshipReadiness();
+  }
+
+  function openModal(id){
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(id){
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow='';
+  }
+  function outside(e,id){ if(e.target.classList.contains('modal-overlay')) closeModal(id); }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-overlay.active').forEach(m=>m.classList.remove('active'));
+      document.body.style.overflow='';
+    }
+  });
+
+  const CHAT_API_URL = '/api/chat';
+  const MAX_CHAT_MESSAGES = 10;
+  const MAX_STORED_CHAT_MESSAGES = 20;
+  const CONTACT_FORM_TO_EMAIL = 'service@hilfe24.eu';
+  const CONTACT_FORM_SUCCESS_MESSAGE = 'تم إرسال طلبك بنجاح، سنتواصل معك قريباً.';
+  const CONTACT_FORM_ERROR_MESSAGE = 'تعذر إرسال الطلب حالياً، يرجى المحاولة مرة أخرى.';
+  const chatHistory = [];
+  let chatActive=false;
+  let isChatLoading=false;
+  let citizenshipReadinessCalculated=false;
+
+  function getCitizenshipTexts(){
+    return translations[currentLang].text;
+  }
+
+  function getCitizenshipCheckboxes(){
+    return [...document.querySelectorAll('[data-readiness-checkbox]')];
+  }
+
+  function updateCitizenshipOptionState(){
+    getCitizenshipCheckboxes().forEach((checkbox) => {
+      checkbox.closest('.readiness-option')?.classList.toggle('is-checked', checkbox.checked);
+    });
+  }
+
+  function getCitizenshipScore(){
+    return getCitizenshipCheckboxes().filter((checkbox) => checkbox.checked).length;
+  }
+
+  function renderCitizenshipReadiness(){
+    const resultCard = document.getElementById('citizenship-result-card');
+    if(!resultCard){
+      return;
+    }
+
+    updateCitizenshipOptionState();
+
+    const text = getCitizenshipTexts();
+    const score = citizenshipReadinessCalculated ? getCitizenshipScore() : 0;
+    let state = 'idle';
+    let title = text.citizenshipResultIdleTitle;
+    let body = text.citizenshipResultIdleBody;
+
+    if(citizenshipReadinessCalculated){
+      if(score >= 3){
+        state = 'ready';
+        title = text.citizenshipResultReadyTitle;
+        body = text.citizenshipResultReadyBody;
+      } else if(score === 2){
+        state = 'medium';
+        title = text.citizenshipResultMediumTitle;
+        body = text.citizenshipResultMediumBody;
+      } else {
+        state = 'low';
+        title = text.citizenshipResultLowTitle;
+        body = text.citizenshipResultLowBody;
+      }
+    }
+
+    resultCard.dataset.state = state;
+    document.getElementById('citizenship-result-kicker').textContent = localizeValue(text.citizenshipResultKicker, currentLang);
+    document.getElementById('citizenship-score').textContent = `${score}/3`;
+    document.getElementById('citizenship-score-label').textContent = localizeValue(text.citizenshipScoreLabel, currentLang);
+    document.getElementById('citizenship-result-title').textContent = localizeValue(title, currentLang);
+    document.getElementById('citizenship-result-body').textContent = localizeValue(body, currentLang);
+    document.getElementById('citizenship-result-note').textContent = localizeValue(text.citizenshipResultNote, currentLang);
+  }
+
+  function evaluateCitizenshipReadiness(){
+    citizenshipReadinessCalculated = true;
+    renderCitizenshipReadiness();
+  }
+
+  document.addEventListener('change', (event) => {
+    if(!event.target.matches('[data-readiness-checkbox]')){
+      return;
+    }
+    updateCitizenshipOptionState();
+    if(citizenshipReadinessCalculated){
+      renderCitizenshipReadiness();
+    }
+  });
+
+  function getChatElements(){
+    return {
+      box: document.getElementById('chat-messages'),
+      input: document.getElementById('ai-input'),
+      sendBtn: document.getElementById('ai-send-btn')
+    };
+  }
+
+  function scrollChatToBottom(){
+    const { box } = getChatElements();
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function appendChatBubble(role, text, options = {}){
+    const { box } = getChatElements();
+    const bubble = document.createElement('div');
+    bubble.dir = 'auto';
+
+    if(role === 'user'){
+      bubble.className = 'p-3 rounded-xl text-[12px] md:text-[13px] leading-relaxed max-w-[85%] ml-auto whitespace-pre-wrap break-words';
+      bubble.style.background = 'var(--accent)';
+      bubble.style.color = '#fff';
+    } else {
+      bubble.className = 'bg-white p-3 rounded-xl border border-black/5 text-[12px] md:text-[13px] leading-relaxed max-w-[85%] whitespace-pre-wrap break-words';
+      if(options.pending){
+        bubble.classList.add('animate-pulse');
+      }
+      if(options.error){
+        bubble.style.borderColor = 'rgba(227,73,59,.35)';
+        bubble.style.background = '#FFF7F5';
+      }
+    }
+
+    bubble.textContent = text;
+    box.appendChild(bubble);
+    scrollChatToBottom();
+    return bubble;
+  }
+
+  function setChatLoading(nextState){
+    isChatLoading = nextState;
+    const { input, sendBtn } = getChatElements();
+    input.disabled = nextState;
+    sendBtn.disabled = nextState;
+    input.classList.toggle('opacity-70', nextState);
+    sendBtn.classList.toggle('opacity-60', nextState);
+    sendBtn.classList.toggle('cursor-not-allowed', nextState);
+  }
+
+  function trimStoredChatHistory(){
+    if(chatHistory.length > MAX_STORED_CHAT_MESSAGES){
+      chatHistory.splice(0, chatHistory.length - MAX_STORED_CHAT_MESSAGES);
+    }
+  }
+
+  function toggleAIChat(){
+    const w=document.getElementById('ai-chat-window');
+    chatActive=!chatActive;
+    if(chatActive){ w.style.opacity=1; w.style.pointerEvents='all'; w.style.transform='translateY(0)'; }
+    else { w.style.opacity=0; w.style.pointerEvents='none'; w.style.transform='translateY(12px)'; }
+  }
+  function askAILang(ar,de){
+    if(!chatActive) toggleAIChat();
+    document.getElementById('ai-input').value = currentLang==='de'?de:ar;
+    sendAIMessage();
+  }
+
+  async function sendAIMessage(){
+    const { input } = getChatElements();
+    const text = input.value.trim();
+    if(!text || isChatLoading) return;
+
+    const requestLang = currentLang;
+    const requestMessages = [...chatHistory, { role: 'user', text }].slice(-MAX_CHAT_MESSAGES);
+
+    appendChatBubble('user', text);
+    input.value = '';
+
+    const pendingBubble = appendChatBubble('model', translations[requestLang].text.chatThinking, { pending: true });
+    setChatLoading(true);
+
+    try{
+      if(window.location.protocol === 'file:'){
+        throw new Error('LOCAL_FILE_MODE');
+      }
+
+      const response = await fetch(CHAT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          lang: requestLang,
+          messages: requestMessages
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if(!response.ok || data.ok === false){
+        throw new Error(typeof data.error === 'string' ? data.error : 'REQUEST_FAILED');
+      }
+
+      const reply = typeof data.reply === 'string' ? data.reply.trim() : '';
+      if(!reply){
+        throw new Error('EMPTY_REPLY');
+      }
+
+      pendingBubble.textContent = reply;
+      pendingBubble.classList.remove('animate-pulse');
+      chatHistory.push({ role: 'user', text }, { role: 'model', text: reply });
+      trimStoredChatHistory();
+    } catch (error) {
+      console.error('Chat request failed:', error);
+      pendingBubble.textContent = error.message === 'LOCAL_FILE_MODE'
+        ? translations[requestLang].text.chatLocalFileError
+        : translations[requestLang].text.chatError;
+      pendingBubble.classList.remove('animate-pulse');
+      pendingBubble.style.borderColor = 'rgba(227,73,59,.35)';
+      pendingBubble.style.background = '#FFF7F5';
+    } finally {
+      setChatLoading(false);
+    }
+  }
+
+  function getContactFormElements(){
+    return {
+      form: document.getElementById('contactForm'),
+      nameInput: document.getElementById('form-name-input'),
+      phoneInput: document.getElementById('form-phone-input'),
+      consultationTypeInput: document.getElementById('consultation-type-input'),
+      messageInput: document.getElementById('form-message-input'),
+      submitBtn: document.getElementById('contact-submit-btn'),
+      statusMsg: document.getElementById('success-msg')
+    };
+  }
+
+  function setContactFormStatus(message, isError = false){
+    const { statusMsg } = getContactFormElements();
+    statusMsg.textContent = message;
+    statusMsg.classList.remove('hidden', 'text-green-400', 'text-red-400');
+    statusMsg.classList.add(isError ? 'text-red-400' : 'text-green-400');
+  }
+
+  function clearContactFormStatus(){
+    const { statusMsg } = getContactFormElements();
+    statusMsg.classList.add('hidden');
+    statusMsg.classList.remove('text-green-400', 'text-red-400');
+  }
+
+  function setContactFormSending(nextState){
+    const { submitBtn } = getContactFormElements();
+    submitBtn.disabled = nextState;
+    submitBtn.setAttribute('aria-busy', String(nextState));
+    submitBtn.classList.toggle('opacity-60', nextState);
+    submitBtn.classList.toggle('cursor-not-allowed', nextState);
+  }
+
+  async function handleContactFormSubmit(e){
+    e.preventDefault();
+    console.log('[EmailJS] Contact form submit captured');
+
+    const {
+      form,
+      nameInput,
+      phoneInput,
+      consultationTypeInput,
+      messageInput
+    } = getContactFormElements();
+
+    clearContactFormStatus();
+
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+
+    const templateParams = {
+      name: nameInput.value.trim(),
+      phone: phoneInput.value.trim(),
+      consultation_type: (consultationTypeInput.options[consultationTypeInput.selectedIndex]?.text || consultationTypeInput.value || '').trim(),
+      message: messageInput.value.trim(),
+      to_email: CONTACT_FORM_TO_EMAIL
+    };
+
+    if(!templateParams.name || !templateParams.phone || !templateParams.consultation_type || !templateParams.message){
+      form.reportValidity();
+      return;
+    }
+
+    if(!window.emailjs){
+      console.error('[EmailJS] Browser SDK is not available');
+      setContactFormStatus(CONTACT_FORM_ERROR_MESSAGE, true);
+      return;
+    }
+
+    setContactFormSending(true);
+    console.log('[EmailJS] Sending consultation request', templateParams);
+
+    try{
+      const response = await emailjs.send("service_w0c6234", "template_mdmpq0k", templateParams);
+      console.log('[EmailJS] Email sent successfully', response);
+      setContactFormStatus(CONTACT_FORM_SUCCESS_MESSAGE);
+      form.reset();
+    } catch (error) {
+      console.error('[EmailJS] Email send failed', error);
+      setContactFormStatus(CONTACT_FORM_ERROR_MESSAGE, true);
+    } finally {
+      setContactFormSending(false);
+    }
+  }
+
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', handleContactFormSubmit);
+  } else {
+    console.error('[EmailJS] Contact form not found');
+  }
+
+  function initializeLuxuryMotion(){
+    const revealElements = [...document.querySelectorAll('[data-reveal]')];
+    const heroSection = document.getElementById('home');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        heroSection?.classList.add('is-ready');
+      });
+    });
+
+    if(!revealElements.length){
+      return;
+    }
+
+    revealElements.forEach((element) => {
+      if(element.dataset.revealDelay){
+        element.style.setProperty('--reveal-delay', `${element.dataset.revealDelay}ms`);
+      }
+    });
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReducedMotion || !('IntersectionObserver' in window)){
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(!entry.isIntersecting){
+          return;
+        }
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    revealElements.forEach((element) => observer.observe(element));
+  }
+
+  initializeLuxuryMotion();
+
+  setLang(currentLang);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+:root{
+  --bg:#f5f1ea;
+  --panel:#ffffff;
+  --panel-2:#fbf8f3;
+  --text:#151515;
+  --muted:#6b6660;
+  --accent:#e3493b;
+  --line:#e8dfd3;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 42px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px 28px;
+  box-shadow:0 24px 54px -46px rgba(0,0,0,.22);
+}
+.doc-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  margin-bottom:22px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.doc-kicker{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:700;
+}
+.doc-title{margin-top:6px;font-size:14px;color:var(--muted)}
+.doc-logo{width:min(210px, 48vw);height:auto;object-fit:contain}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.14}
+h2{margin:24px 0 10px;font-size:20px;line-height:1.3}
+h3{margin:20px 0 8px;font-size:16px;line-height:1.35}
+p{margin:0 0 14px;color:var(--text)}
+ul{margin:0 0 18px;padding-inline-start:22px}
+li{margin:0 0 10px}
+.muted{color:var(--muted)}
+.meta{margin-bottom:20px;color:var(--muted)}
+.line{height:1px;background:var(--line);margin:22px 0}
+.fill-line{
+  width:min(100%, 460px);
+  height:18px;
+  margin:0 0 7px;
+  border-bottom:1px solid #8f887f;
+}
+.inline-fill-line{
+  display:inline-block;
+  width:118px;
+  height:.9em;
+  margin:0 4px;
+  vertical-align:baseline;
+  border-bottom:1px solid #8f887f;
+}
+.inline-fill-line--date{width:132px}
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:42px}
+.signature-block{min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+.signature-line{height:0;border-top:1px solid #8f887f}
+.signature-caption{padding-top:10px;font-size:14px;color:var(--text)}
+.download{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+.download a{color:var(--accent);font-weight:700}
+.legal-doc--generalvollmacht .card{padding:22px 24px}
+.legal-doc--generalvollmacht p,
+.legal-doc--generalvollmacht li{font-size:15px;line-height:1.55;margin-bottom:10px}
+.legal-doc--generalvollmacht .muted,
+.legal-doc--generalvollmacht .meta{font-size:13px}
+.legal-doc--generalvollmacht h2{font-size:18px;margin:18px 0 8px}
+@media (max-width:640px){
+  .wrap{padding:16px 12px 32px}
+  .card{padding:18px 16px;border-radius:22px}
+  .doc-header{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px;padding-bottom:14px}
+  .doc-logo{width:min(165px, 52vw)}
+  .fill-line{width:100%}
+  .signature-grid{grid-template-columns:1fr;gap:18px;margin-top:28px}
+  .signature-block{min-height:74px}
+  .legal-doc--generalvollmacht p,
+  .legal-doc--generalvollmacht li{font-size:14px}
+}
+@media print{
+  @page{size:A4;margin:7mm 8mm}
+  html,body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  .topbar{display:none}
+  .card{border:none;border-radius:0;padding:0;background:#fff;box-shadow:none}
+  .download{display:none}
+  .muted,.meta,.doc-kicker,.doc-title{color:#444}
+  .doc-header{margin-bottom:10px;padding-bottom:8px;page-break-after:avoid}
+  .legal-doc--generalvollmacht .doc-header{gap:12px}
+  .legal-doc--generalvollmacht .doc-logo{width:132px}
+  .legal-doc--generalvollmacht .doc-kicker{font-size:9px;letter-spacing:.14em}
+  .legal-doc--generalvollmacht .doc-title{margin-top:4px;font-size:11px}
+  .legal-doc--generalvollmacht h1{font-size:21px;margin-bottom:4px}
+  .legal-doc--generalvollmacht h2{font-size:13.5px;margin:10px 0 6px}
+  .legal-doc--generalvollmacht .meta{display:none}
+  .legal-doc--generalvollmacht .fill-line{
+    width:100%;
+    max-width:410px;
+    height:12px;
+    margin:0 0 5px;
+  }
+  .legal-doc--generalvollmacht .inline-fill-line{width:96px;height:.78em;margin:0 3px}
+  .legal-doc--generalvollmacht .inline-fill-line--date{width:112px}
+  .legal-doc--generalvollmacht p,
+  .legal-doc--generalvollmacht li,
+  .legal-doc--generalvollmacht .muted,
+  .legal-doc--generalvollmacht .meta{
+    font-size:10px;
+    line-height:1.24;
+    margin-bottom:5px;
+  }
+  .legal-doc--generalvollmacht ul{margin-bottom:8px;padding-inline-start:16px}
+  .legal-doc--generalvollmacht li{margin-bottom:4px}
+  .legal-doc--generalvollmacht .signature-grid{gap:16px;margin-top:24px}
+  .legal-doc--generalvollmacht .signature-block{min-height:54px}
+  .legal-doc--generalvollmacht .signature-caption{font-size:9.6px;padding-top:6px}
+  .legal-doc--generalvollmacht h1,
+  .legal-doc--generalvollmacht h2,
+  .legal-doc--generalvollmacht p,
+  .legal-doc--generalvollmacht ul,
+  .legal-doc--generalvollmacht li,
+  .legal-doc--generalvollmacht .signature-grid{
+    page-break-inside:avoid;
+  }
+}
